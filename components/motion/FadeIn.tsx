@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { EASE_OUT } from "../../lib/animations";
 import useReducedMotion from "../../lib/useReducedMotion";
 
 type FadeInProps = {
@@ -12,17 +13,25 @@ type FadeInProps = {
   as?: "div" | "section" | "li" | "article";
 };
 
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
 /**
- * The one entrance used across the site: a short fade with a 12px rise.
- * Reduced motion keeps the fade and drops the movement.
+ * Restrained one-shot entrance: subtle fade + 10px rise on exponential ease-out.
+ * Collapses spatial motion under prefers-reduced-motion.
  */
-export default function FadeIn({ children, className, delay = 0, onMount = false, as = "div" }: FadeInProps) {
+export default function FadeIn({
+  children,
+  className,
+  delay = 0,
+  onMount = false,
+  as = "div",
+}: FadeInProps) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
-  const hidden = { opacity: 0, y: reduce ? 0 : 12 };
-  const shown = { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT, delay } };
+  const hidden = { opacity: 0, y: reduce ? 0 : 10 };
+  const shown = {
+    opacity: 1,
+    y: 0,
+    transition: { duration: reduce ? 0.12 : 0.38, ease: EASE_OUT, delay: reduce ? 0 : delay },
+  };
 
   return onMount ? (
     <Tag className={className} initial={hidden} animate={shown}>
@@ -33,9 +42,7 @@ export default function FadeIn({ children, className, delay = 0, onMount = false
       className={className}
       initial={hidden}
       whileInView={shown}
-      // Trigger as soon as any part is in view: tall blocks (e.g. the project list)
-      // would otherwise stay hidden until a fraction of their full height is visible.
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -6% 0px" }}
     >
       {children}
     </Tag>

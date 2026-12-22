@@ -1,27 +1,25 @@
-import type Lenis from "lenis";
-
 function headerOffsetPx(): number {
   const header = document.querySelector<HTMLElement>(".header");
   const height = header?.getBoundingClientRect().height ?? 64;
   return height + 20;
 }
 
-/** Scroll to a section by id, routing through Lenis when available. */
-export function scrollToSection(
-  lenis: Lenis | null,
-  id: string,
-  opts?: { immediate?: boolean }
-): void {
+/**
+ * Scroll smoothly to a section by id using native browser scrolling,
+ * respecting prefers-reduced-motion with zero background RAF overhead.
+ */
+export function scrollToSection(id: string, opts?: { immediate?: boolean }): void {
   const el = document.getElementById(id);
   if (!el) return;
 
-  if (lenis) {
-    lenis.scrollTo(el, {
-      offset: -headerOffsetPx(),
-      duration: 1.1,
-      immediate: opts?.immediate,
-    });
-  } else {
-    el.scrollIntoView({ behavior: "auto", block: "start" });
-  }
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const instant = Boolean(opts?.immediate || prefersReduced);
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffsetPx());
+
+  window.scrollTo({
+    top,
+    behavior: instant ? "auto" : "smooth",
+  });
 }

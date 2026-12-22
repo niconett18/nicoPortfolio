@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Mail, MessageCircle } from "lucide-react";
 import { SiGithub, SiInstagram } from "react-icons/si";
+import { ICON_MORPH_VARIANTS } from "../../lib/animations";
 import { openChat } from "../../lib/chatEvents";
 import { profile, socials } from "../../lib/profile";
 import FadeIn from "../motion/FadeIn";
@@ -18,18 +20,21 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
       if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1600);
+      timer.current = setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard can be blocked (insecure context, permissions); the link still works.
+      // Clipboard blocked; anchor remains clickable.
     }
   };
 
@@ -41,7 +46,18 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
       title={copied ? "Copied" : "Copy"}
     >
-      {copied ? <Check size={15} strokeWidth={1.75} /> : <Copy size={15} strokeWidth={1.75} />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          className="icon-morph-slot"
+          variants={ICON_MORPH_VARIANTS}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+        >
+          {copied ? <Check size={15} strokeWidth={1.9} /> : <Copy size={15} strokeWidth={1.75} />}
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 }
@@ -55,7 +71,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
         <FadeIn className="contact-main">
           <Heading className="sec-title">Let&apos;s Connect</Heading>
           <p className="contact-lead">
-            Open to collaborations, internships, and interesting product work. Drop a line — I
+            Open to collaborations, internships, and interesting product work. Drop a line and I
             usually reply within a day.
           </p>
           <div className="contact-actions">
@@ -70,22 +86,24 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
           </div>
           <p className="contact-where">
             <span className="status">
-              <span className="status-dot" aria-hidden="true" />
+              <span className="status-dot status-dot--live" aria-hidden="true" />
               {profile.status}
             </span>
-            <span className="contact-where-sep" aria-hidden="true">·</span>
+            <span className="contact-where-sep" aria-hidden="true">
+              ·
+            </span>
             <span>
               {profile.location}, <JakartaClock className="clock clock--inline" />
             </span>
           </p>
         </FadeIn>
 
-        <FadeIn className="contact-links" delay={0.08}>
+        <div className="contact-links">
           <ul>
-            {socials.map((s) => {
+            {socials.map((s, idx) => {
               const Icon = ICONS[s.label];
               return (
-                <li key={s.label} className="contact-link">
+                <FadeIn as="li" key={s.label} delay={0.05 + idx * 0.05} className="contact-link">
                   <Icon className="contact-link-icon" aria-hidden="true" />
                   <a
                     href={s.href}
@@ -96,11 +114,11 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                     {s.value}
                   </a>
                   <CopyButton value={s.value} label={s.label} />
-                </li>
+                </FadeIn>
               );
             })}
           </ul>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

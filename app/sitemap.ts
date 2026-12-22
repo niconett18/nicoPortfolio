@@ -1,15 +1,33 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { profile } from "../lib/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://nicholas-tanaka.vercel.app' // Update with actual domain
+  const lastModified = new Date().toISOString();
 
-  // Only index the canonical home page on a single-page scrolling portfolio
   return [
     {
-      url: baseUrl,
-      lastModified: new Date().toISOString(),
-      changeFrequency: 'monthly',
+      url: profile.siteUrl,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 1,
     },
-  ]
+    {
+      url: `${profile.siteUrl}/projects`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${profile.siteUrl}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${profile.siteUrl}/contact`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+  ];
 }

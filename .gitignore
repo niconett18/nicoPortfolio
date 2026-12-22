@@ -44,3 +44,7 @@ next-env.d.ts
 _*.py
 _*.sh
 _zt/
+
+# local agent metadata
+AGENTS.md
+.hallmark/

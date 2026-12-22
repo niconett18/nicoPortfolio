@@ -7,15 +7,18 @@ import {
   CircuitBoard,
   Code2,
   CreditCard,
+  Database,
   Gamepad2,
   Gauge,
   Globe,
   Layers,
+  MapPin,
   Network,
   PenTool,
   Radar,
   Router,
   ShieldCheck,
+  Truck,
   Waypoints,
   Wifi,
   Workflow,
@@ -24,6 +27,8 @@ import { FaJava } from "react-icons/fa6";
 import {
   SiAnsible,
   SiApachecassandra,
+  SiApachekafka,
+  SiApachespark,
   SiC,
   SiCisco,
   SiCloudflare,
@@ -31,6 +36,7 @@ import {
   SiDocker,
   SiExpress,
   SiFastapi,
+  SiFastify,
   SiFigma,
   SiFramer,
   SiGit,
@@ -63,15 +69,22 @@ const ICONS: Record<string, Icon> = {
   react: SiReact,
   supabase: SiSupabase,
   midtrans: CreditCard,
+  biteship: Truck,
   cloudflare: SiCloudflare,
   python: SiPython,
   fastapi: SiFastapi,
+  fastify: SiFastify,
   "scikit-learn": SiScikitlearn,
   typescript: SiTypescript,
   java: FaJava,
   libgdx: Gamepad2,
   "spring boot": SiSpringboot,
   postgresql: SiPostgresql,
+  postgis: MapPin,
+  "apache spark": SiApachespark,
+  "apache kafka": SiApachekafka,
+  "apache hbase": Database,
+  parquet: Layers,
   jwt: SiJsonwebtokens,
   gradle: SiGradle,
   vhdl: CircuitBoard,
@@ -120,7 +133,6 @@ function iconFor(name: string): Icon {
 }
 
 export function TechIcon({ name, className }: { name: string; className?: string }) {
-  // iconFor only looks up a module-level icon component; nothing is created per render.
   return createElement(iconFor(name), { className, "aria-hidden": true });
 }
 

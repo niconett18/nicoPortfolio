@@ -1,0 +1,101 @@
+/* Design system tokens — quiet editorial OKLCH palette & motion canon */
+
+:root {
+  /* Palette (OKLCH, subtly tinted toward slate-blue anchor hue 264deg) */
+  --color-paper: oklch(19.2% 0.004 264);
+  --color-paper-2: oklch(22.8% 0.005 264);
+  --color-paper-3: oklch(26.2% 0.006 264);
+  --color-paper-elevated: oklch(20.6% 0.005 264);
+  --color-diagram-paper: oklch(95.2% 0.006 95);
+  --color-backdrop: oklch(11% 0.004 264 / 0.8);
+
+  --color-ink: oklch(96.8% 0.006 95);
+  --color-ink-bright: oklch(98.6% 0.004 95);
+  --color-ink-soft: oklch(96.8% 0.006 95 / 0.84);
+  --color-ink-muted: oklch(96.8% 0.006 95 / 0.66);
+  --color-ink-faint: oklch(96.8% 0.006 95 / 0.52);
+
+  --color-surface-hover: oklch(96.8% 0.006 95 / 0.045);
+  --color-surface-ghost: oklch(96.8% 0.006 95 / 0.065);
+  --color-surface-ghost-hover: oklch(96.8% 0.006 95 / 0.11);
+  --color-tap-highlight: oklch(96.8% 0.006 95 / 0.08);
+  --color-mask-opaque: oklch(0% 0 0);
+
+  --color-rule: oklch(96.8% 0.006 95 / 0.1);
+  --color-rule-strong: oklch(96.8% 0.006 95 / 0.2);
+
+  --color-accent: oklch(70.2% 0.068 264);
+  --color-accent-ink: oklch(19.2% 0.004 264);
+  --color-focus: oklch(70.2% 0.068 264);
+  --color-shadow: oklch(0% 0 0 / 0.48);
+
+  /* Semantic aliases consumed across components */
+  --bg: var(--color-paper);
+  --bg-raised: var(--color-paper-2);
+  --bg-elevated: var(--color-paper-elevated);
+  --ink: var(--color-ink);
+  --ink-bright: var(--color-ink-bright);
+  --ink-soft: var(--color-ink-soft);
+  --ink-muted: var(--color-ink-muted);
+  --ink-faint: var(--color-ink-faint);
+  --hairline: var(--color-rule);
+  --hairline-strong: var(--color-rule-strong);
+  --accent: var(--color-accent);
+  --accent-ink: var(--color-accent-ink);
+
+  /* Typography */
+  --font-display: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-text: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 4-pt Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+
+  /* Motion & timing canon (Emil Kowalski × Hallmark) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--ease-out);
+
+  --dur-fast: 120ms;
+  --dur-short: 190ms;
+  --dur-med: 260ms;
+  --dur-long: 420ms;
+
+  /* Geometry & elevation */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --rule-hairline: 1px;
+
+  --container: 72rem;
+  --pad-x: clamp(1.25rem, 5vw, 2.5rem);
+  --header-h: 4.5rem;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --z-header: 100;
+  --z-menu: 120;
+  --z-chat: 170;
+  --z-drawer: 200;
+  --z-skip: 300;
+}

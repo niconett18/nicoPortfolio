@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { education, profile } from "../lib/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,38 +16,46 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const description =
+  "Fullstack Software Developer and Computer Engineering student at Universitas Indonesia, building high-performance web applications, AI workflows, and distributed systems.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nicholas-tanaka.vercel.app"), // Fallback, update with actual domain
+  metadataBase: new URL(profile.siteUrl),
   title: {
-    default: "Nicholas Edmund Tanaka | Portfolio",
-    template: "%s | Nicholas Edmund Tanaka",
+    default: `${profile.name} | Fullstack Developer`,
+    template: `%s | ${profile.name}`,
   },
-  description: "Fullstack Software Developer & Computer Engineering Student at Universitas Indonesia.",
-  keywords: ["Nicholas Edmund Tanaka", "Portfolio", "Software Developer", "Fullstack Developer", "Computer Engineering", "Universitas Indonesia", "Next.js", "React", "TypeScript", "Web Development"],
-  authors: [{ name: "Nicholas Edmund Tanaka", url: "https://github.com/nicholasedmund" }],
-  creator: "Nicholas Edmund Tanaka",
+  description,
+  keywords: [
+    profile.name,
+    profile.shortName,
+    "Fullstack Developer",
+    "Software Engineer",
+    "Computer Engineering",
+    "Universitas Indonesia",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Jakarta",
+    "Web Development",
+  ],
+  authors: [{ name: profile.name, url: profile.github }],
+  creator: profile.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
-    title: "Nicholas Edmund Tanaka | Portfolio",
-    description: "Fullstack Software Developer & Computer Engineering Student at Universitas Indonesia.",
-    siteName: "Nicholas Edmund Tanaka Portfolio",
-    images: [
-      {
-        url: "/profile-card.jpg", // Ensure this image is in public directory
-        width: 1200,
-        height: 630,
-        alt: "Nicholas Edmund Tanaka - Portfolio",
-      },
-    ],
+    url: profile.siteUrl,
+    title: `${profile.name} | Fullstack Developer`,
+    description,
+    siteName: `${profile.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nicholas Edmund Tanaka | Portfolio",
-    description: "Fullstack Software Developer & Computer Engineering Student at Universitas Indonesia.",
-    creator: "@nicholasedmund",
-    images: ["/profile-card.jpg"], // Ensure this image is in public directory
+    title: `${profile.name} | Fullstack Developer`,
+    description,
   },
   robots: {
     index: true,
@@ -68,6 +77,48 @@ export const viewport: Viewport = {
   themeColor: "#141414",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${profile.siteUrl}/#person`,
+      name: profile.name,
+      alternateName: profile.shortName,
+      jobTitle: profile.title,
+      url: profile.siteUrl,
+      email: `mailto:${profile.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jakarta",
+        addressCountry: "ID",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Universitas Indonesia",
+      },
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Fullstack Web Development",
+        "Distributed Systems",
+        "Computer Engineering",
+        education.degree,
+      ],
+      sameAs: [profile.github, profile.instagram],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${profile.siteUrl}/#website`,
+      url: profile.siteUrl,
+      name: `${profile.name} Portfolio`,
+      description,
+      publisher: { "@id": `${profile.siteUrl}/#person` },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -80,8 +131,17 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col" style={{ position: "relative" }}>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var m=localStorage.getItem("nico-portfolio-motion");if(m==="full"||m==="reduced")document.documentElement.dataset.motion=m;}catch(e){}`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
-        <GoogleAnalytics gaId="G-HWG4GJDC39" />
+        {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId="G-HWG4GJDC39" />}
       </body>
     </html>
   );

@@ -1,11 +1,13 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { profile } from "../lib/profile";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/"],
     },
-    sitemap: 'https://nicholas-tanaka.vercel.app/sitemap.xml',
-  }
+    sitemap: `${profile.siteUrl}/sitemap.xml`,
+  };
 }

@@ -4,8 +4,8 @@ import ProjectsSection from "../../../components/sections/ProjectsSection";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Client and personal web projects — production e-commerce, fintech, and B2B platforms designed and built end to end.",
-  alternates: { canonical: "/" },
+    "Production e-commerce platforms, applied AI systems, distributed streaming pipelines, and hardware/network engineering builds.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {

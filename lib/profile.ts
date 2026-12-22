@@ -1,15 +1,19 @@
 /**
- * Profile content shared by the About, Experience and Contact sections.
- * Copy here is Nico's own; edit it in one place.
+ * Profile content shared across the site, metadata, JSON-LD, and AI assistant.
+ * Edit copy here in one place; never use em or en dashes in visitor-facing strings.
  */
 
 export const profile = {
   name: "Nicholas Edmund Tanaka",
   shortName: "Nicholas Edmund",
+  monogram: "NE",
   title: "Fullstack Developer",
   subtitle: "Fullstack Developer & Computer Engineering Student",
   location: "Jakarta, Indonesia",
   email: "nicholasedmund18@gmail.com",
+  github: "https://github.com/niconett18",
+  instagram: "https://www.instagram.com/niconet18/",
+  siteUrl: "https://niconet.my.id",
   status: "Available for freelance & internships",
 };
 
@@ -17,13 +21,13 @@ export const about = {
   headline: "Minimalist by design.",
   headlineMuted: "Maximalist in performance.",
   lead:
-    "Computer Engineering student at Universitas Indonesia, building sharp, high-performance web applications with precision engineering and modern tooling.",
+    "Computer Engineering student at Universitas Indonesia, building sharp, high-performance web applications and distributed systems with precision engineering and modern tooling.",
   body:
-    "Engineering scalable systems at the intersection of robust backend architecture and striking frontend execution.",
+    "Engineering scalable products at the intersection of resilient backend architecture, applied AI workflows, and restrained frontend execution.",
   facts: [
     {
       label: "Focus",
-      value: "Next.js & React ecosystem, backend architecture, and high-performance user interfaces.",
+      value: "Next.js & TypeScript web platforms, backend systems, and applied AI workflows.",
     },
     {
       label: "Education",
@@ -32,7 +36,7 @@ export const about = {
     },
     {
       label: "Currently",
-      value: "Shipping freelance web work and exploring AI-assisted developer tooling.",
+      value: "Shipping production client commerce platforms and building distributed systems.",
     },
   ],
 };
@@ -50,18 +54,18 @@ export const experience: Experience[] = [
   {
     role: "Freelance Web Developer",
     org: "Independent",
-    period: "2024 — Present",
+    period: "2024 to Present",
     startYear: "2024",
     bullets: [
-      "Designed and developed ClariPet, sumopower.id, and cloudream.id from scratch — covering UI/UX, frontend, backend, and deployment.",
-      "Managed full project lifecycle: client requirements gathering, implementation, and domain/hosting setup.",
-      "Delivered all projects as solo builds — owning architecture, code quality, and production-readiness end-to-end.",
+      "Designed and developed ClariPet, Prime Capital Ledger, sumopower.id, and cloudream.id from scratch, covering UI/UX, frontend, backend, payments, shipping, and deployment.",
+      "Managed full project lifecycle: client requirements gathering, architecture, implementation, security hardening, and domain/hosting setup.",
+      "Delivered all client platforms as solo builds, owning code quality, performance, and production handover end to end.",
     ],
   },
   {
     role: "Vice Head of Creative Marketing",
-    org: "EXERCISE FTUI — Universitas Indonesia",
-    period: "Feb 2025 — Present",
+    org: "EXERCISE FTUI, Universitas Indonesia",
+    period: "Feb 2025 to Present",
     startYear: "2025",
     bullets: [
       "Promoted from Creative Marketing Staff based on strong performance; now mentor junior staff and oversee event promotions.",
@@ -73,28 +77,40 @@ export const experience: Experience[] = [
 export const education = {
   degree: "B.Eng. in Computer Engineering",
   school: "Universitas Indonesia, Depok",
-  period: "2024 — 2028",
+  period: "2024 to 2028",
   current: true,
   detail:
-    "Engaged in academic projects, extracurricular activities, and research across computer engineering, with a focus on systems, software, and applied web technologies.",
+    "Focused on software engineering, distributed data pipelines, computer networks, and digital hardware design alongside active client work.",
 };
 
 export const skillGroups = [
   {
     label: "Frontend",
-    items: ["Next.js", "React", "Vite", "TypeScript", "TailwindCSS", "Framer Motion"],
+    items: ["Next.js", "React", "TypeScript", "TailwindCSS", "Vite", "Framer Motion"],
   },
   {
-    label: "Backend",
-    items: ["Node.js", "Express", "TypeScript", "PostgreSQL", "REST APIs"],
+    label: "Backend & Data",
+    items: [
+      "Node.js",
+      "Fastify",
+      "Express",
+      "FastAPI",
+      "Spring Boot",
+      "PostgreSQL",
+      "Supabase",
+      "Apache Spark",
+      "Apache Kafka",
+      "Apache Cassandra",
+      "REST APIs",
+    ],
   },
   {
-    label: "Tooling & DevOps",
-    items: ["Git", "Docker", "Linux", "Vercel", "CI/CD"],
+    label: "Infra & Networking",
+    items: ["Cloudflare", "Docker", "Linux", "Vercel", "Git", "CI/CD", "Cisco IOS", "Ansible"],
   },
   {
-    label: "Design & Other",
-    items: ["Figma", "UI/UX", "C", "C++", "Python", "Java"],
+    label: "Systems & Design",
+    items: ["Python", "Java", "C", "C++", "VHDL", "Figma", "UI/UX"],
   },
 ];
 

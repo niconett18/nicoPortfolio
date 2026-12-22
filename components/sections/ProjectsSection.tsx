@@ -1,8 +1,21 @@
 "use client";
 
-import { useCallback, useId, useMemo, useState } from "react";
-import { Code2, Globe, Maximize2, Play, Search } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Globe,
+  Maximize2,
+  Play,
+  Search,
+  X,
+} from "lucide-react";
+import { EASE_OUT, TAB_INDICATOR_TRANSITION } from "../../lib/animations";
 import { projects, type Project } from "../../lib/projects";
+import useReducedMotion from "../../lib/useReducedMotion";
 import FadeIn from "../motion/FadeIn";
 import ProjectModal from "../projects/ProjectModal";
 import ProjectThumb from "../projects/ProjectThumb";
@@ -20,7 +33,11 @@ const TYPE_ORDER: Project["type"][] = ["Client", "Hackathon", "Academic", "Perso
 const ALL_FILTERS: Filter[] = [
   { id: "all", label: "All projects", match: () => true },
   { id: "featured", label: "Featured", match: (p) => p.featured },
-  ...TYPE_ORDER.map((type) => ({ id: type.toLowerCase(), label: type, match: (p: Project) => p.type === type })),
+  ...TYPE_ORDER.map((type) => ({
+    id: type.toLowerCase(),
+    label: type,
+    match: (p: Project) => p.type === type,
+  })),
   { id: "finpro", label: "Final projects", match: (p) => Boolean(p.finalProject) },
 ];
 
@@ -31,7 +48,17 @@ const isGithub = (url: string) => /github\.com/i.test(url);
 
 function matchesQuery(p: Project, q: string) {
   if (!q) return true;
-  const haystack = [p.name, p.desc, p.role, p.type, p.year, p.finalProject ?? "", p.team ?? "", ...p.stack]
+  const haystack = [
+    p.name,
+    p.slug,
+    p.desc,
+    p.role,
+    p.type,
+    p.year,
+    p.finalProject ?? "",
+    p.team ?? "",
+    ...p.stack,
+  ]
     .join(" ")
     .toLowerCase();
   return q
@@ -41,11 +68,51 @@ function matchesQuery(p: Project, q: string) {
     .every((term) => haystack.includes(term));
 }
 
-function ProjectRow({ project, onOpen }: { project: Project; onOpen: (p: Project) => void }) {
+function findProjectByParam(param: string | null): Project | null {
+  if (!param) return null;
+  const key = param.trim().toLowerCase();
+  return projects.find((p) => p.slug.toLowerCase() === key || String(p.id) === key) ?? null;
+}
+
+function syncProjectUrlParam(slug: string | null) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (slug) {
+    url.searchParams.set("project", slug);
+  } else {
+    url.searchParams.delete("project");
+  }
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  window.history.replaceState(null, "", next);
+}
+
+function ProjectRow({
+  project,
+  index,
+  reduce,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  reduce: boolean;
+  onOpen: (p: Project) => void;
+}) {
   const open = () => onOpen(project);
   const hasDemo = Boolean(project.demo || project.video);
   return (
-    <li className="proj">
+    <motion.li
+      className="proj"
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: reduce ? 0.14 : 0.3,
+          ease: EASE_OUT,
+          delay: reduce ? 0 : Math.min(index, 7) * 0.038,
+        },
+      }}
+    >
       <button
         type="button"
         className="proj-thumb"
@@ -53,6 +120,12 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen: (p: Project
         aria-label={`Open ${project.name} details`}
       >
         <ProjectThumb project={project} />
+        {hasDemo && (
+          <span className="proj-thumb-badge" aria-hidden="true">
+            <Play size={11} strokeWidth={2.2} />
+            Demo
+          </span>
+        )}
       </button>
 
       <div className="proj-meta">
@@ -63,7 +136,13 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen: (p: Project
         </p>
         <h3 className="proj-title">
           <button type="button" onClick={open}>
-            {project.name}
+            <span className="proj-title-text">{project.name}</span>
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.85}
+              className="proj-title-arrow"
+              aria-hidden="true"
+            />
           </button>
         </h3>
         <p className="proj-org">
@@ -121,7 +200,7 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen: (p: Project
           </button>
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -130,16 +209,67 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
   const [filterId, setFilterId] = useState(standalone ? "all" : "featured");
   const [query, setQuery] = useState("");
   const searchId = useId();
-  const close = useCallback(() => setSelected(null), []);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const reduce = useReducedMotion();
 
+  const openProject = useCallback((project: Project) => {
+    setSelected(project);
+    syncProjectUrlParam(project.slug);
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setSelected(null);
+    syncProjectUrlParam(null);
+  }, []);
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const param = new URLSearchParams(window.location.search).get("project");
+      const found = findProjectByParam(param);
+      setSelected(found);
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (document.documentElement.classList.contains("modal-open")) return;
+      e.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const trimmedQuery = query.trim();
   const filter = FILTERS.find((f) => f.id === filterId) ?? FILTERS[0];
+  const searchExpandsAll = trimmedQuery.length > 0 && filter.id === "featured";
+
   const visible = useMemo(
-    () => projects.filter((p) => filter.match(p) && matchesQuery(p, query.trim())),
-    [filter, query],
+    () =>
+      projects.filter(
+        (p) => (searchExpandsAll || filter.match(p)) && matchesQuery(p, trimmedQuery),
+      ),
+    [filter, searchExpandsAll, trimmedQuery],
   );
 
   const clientCount = projects.filter((p) => p.type === "Client").length;
   const finproCount = projects.filter((p) => p.finalProject).length;
+  const hiddenArchiveCount = projects.length - visible.length;
+  const listKey = searchExpandsAll ? "search-all" : filter.id;
 
   return (
     <section id="projects" className="section">
@@ -147,66 +277,149 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
         <SectionHead
           title="Designed and built"
           titleMuted="end to end."
-          lead="Production work for real clients alongside self-initiated builds — every project designed, developed, and deployed end to end."
+          lead="Production platforms for real clients alongside applied AI, distributed systems, networking, and hardware builds."
           level={standalone ? "h1" : "h2"}
           aside={
-            <label className="search" htmlFor={searchId}>
+            <div className="search">
               <Search size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only">Search projects</span>
+              <label className="sr-only" htmlFor={searchId}>
+                Search all projects
+              </label>
               <input
+                ref={searchInputRef}
                 id={searchId}
                 type="search"
                 placeholder="Search all projects"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
-            </label>
+              {trimmedQuery ? (
+                <button
+                  type="button"
+                  className="search-clear"
+                  onClick={() => {
+                    setQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                >
+                  <X size={14} strokeWidth={2} />
+                </button>
+              ) : (
+                <kbd className="search-kbd" aria-hidden="true">
+                  /
+                </kbd>
+              )}
+            </div>
           }
         />
 
         <FadeIn>
           <div className="tabs tabs--ruled" role="group" aria-label="Filter projects">
-            {FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={f.id === filter.id}
-                className={`tab${f.id === filter.id ? " is-active" : ""}`}
-                onClick={() => setFilterId(f.id)}
-              >
-                {f.label}
-                <span className="tab-count">{projects.filter(f.match).length}</span>
-              </button>
-            ))}
+            {FILTERS.map((f) => {
+              const active = !searchExpandsAll && f.id === filter.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  className={`tab tab--animated${active ? " is-active" : ""}`}
+                  onClick={() => setFilterId(f.id)}
+                >
+                  <span>{f.label}</span>
+                  <span className="tab-count">{projects.filter(f.match).length}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="projects-filter-underline"
+                      className="tab-indicator"
+                      transition={reduce ? { duration: 0 } : TAB_INDICATOR_TRANSITION}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <p className="proj-count" aria-live="polite">
             {visible.length} {visible.length === 1 ? "project" : "projects"}
-            {query.trim() && ` matching “${query.trim()}”`}
+            {trimmedQuery && ` matching "${trimmedQuery}"`}
+            {searchExpandsAll && " across all builds"}
             <span className="proj-count-meta">
               {" "}
-              · {clientCount} client builds · {finproCount} final projects
+              · {clientCount} client platforms · {finproCount} final projects
             </span>
           </p>
 
           {visible.length > 0 ? (
-            <ul className="proj-list">
-              {visible.map((p) => (
-                <ProjectRow key={p.id} project={p} onOpen={setSelected} />
-              ))}
-            </ul>
+            <>
+              <ul key={listKey} className="proj-list">
+                {visible.map((p, index) => (
+                  <ProjectRow
+                    key={p.id}
+                    project={p}
+                    index={index}
+                    reduce={reduce}
+                    onOpen={openProject}
+                  />
+                ))}
+              </ul>
+
+              {!standalone && filter.id === "featured" && !trimmedQuery && hiddenArchiveCount > 0 && (
+                <div className="proj-archive-bar">
+                  <p className="proj-archive-copy">
+                    Showing {visible.length} featured client platforms ·{" "}
+                    <span>
+                      {hiddenArchiveCount} more builds across AI agents, Spark streaming,
+                      networking, and VHDL
+                    </span>
+                  </p>
+                  <div className="proj-archive-actions">
+                    <button type="button" className="btn" onClick={() => setFilterId("all")}>
+                      Show all {projects.length} projects
+                    </button>
+                    <Link href="/projects" className="proj-archive-link">
+                      Full archive
+                      <ArrowRight
+                        size={14}
+                        strokeWidth={1.75}
+                        className="btn-icon-right"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </>
           ) : (
-            <p className="proj-empty">
-              No projects match that search.{" "}
-              <button type="button" className="link-btn" onClick={() => { setQuery(""); setFilterId("all"); }}>
-                Show all projects
-              </button>
-            </p>
+            <div className="proj-empty">
+              <p>
+                No projects match{trimmedQuery ? ` "${trimmedQuery}"` : ""}
+                {!searchExpandsAll && filter.id !== "all" ? ` in ${filter.label}` : ""}.
+              </p>
+              <div className="proj-empty-actions">
+                {!searchExpandsAll && filter.id !== "all" && trimmedQuery && (
+                  <button type="button" className="btn" onClick={() => setFilterId("all")}>
+                    Search all {projects.length} projects
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => {
+                    setQuery("");
+                    setFilterId("all");
+                  }}
+                >
+                  Reset filters
+                </button>
+              </div>
+            </div>
           )}
         </FadeIn>
       </div>
 
-      <ProjectModal project={selected} onClose={close} />
+      <ProjectModal project={selected} onClose={closeProject} />
     </section>
   );
 }

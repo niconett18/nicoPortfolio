@@ -4,7 +4,7 @@ import ContactSection from "../../../components/sections/ContactSection";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Nicholas Edmund Tanaka for freelance work, internships, or collaboration.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
