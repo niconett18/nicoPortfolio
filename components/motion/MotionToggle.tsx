@@ -15,28 +15,20 @@ export default function MotionToggle() {
     applyMotionDataset(mode);
   }, [mode]);
 
-  let label = "Motion: Full";
-  if (effectiveReduced) {
-    label = mode === "system" && osReduced ? "Motion: Reduced (OS)" : "Motion: Reduced";
-  }
+  const label = effectiveReduced ? "Turn motion on" : "Turn motion off";
 
   return (
     <button
       type="button"
-      className="motion-toggle"
+      className="motion-toggle text-link"
       onClick={cycle}
-      aria-pressed={!effectiveReduced}
       title={
-        effectiveReduced
-          ? "Spatial animations reduced. Click to enable full motion."
-          : "Full motion active. Click to reduce motion."
+        effectiveReduced && mode === "system" && osReduced
+          ? "Your system asks for less motion"
+          : undefined
       }
     >
-      <span
-        className={`motion-toggle-dot${effectiveReduced ? " is-reduced" : ""}`}
-        aria-hidden="true"
-      />
-      <span>{label}</span>
+      {label}
     </button>
   );
 }

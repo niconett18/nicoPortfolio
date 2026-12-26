@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Link2, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Link2, X } from "lucide-react";
 import { EASE_DRAWER, EASE_IN, EASE_OUT, ICON_MORPH_VARIANTS } from "../../lib/animations";
 import type { Project } from "../../lib/projects";
 import { useFocusTrap } from "../../lib/useFocusTrap";
 import useMediaQuery from "../../lib/useMediaQuery";
 import useReducedMotion from "../../lib/useReducedMotion";
 import { useScrollLock } from "../../lib/useScrollLock";
-import { TechList } from "../ui/TechIcon";
+import GlassSurface from "../glass/GlassSurface";
 
 function primaryLabel(p: Project) {
   if (p.linkLabel) return p.linkLabel;
@@ -84,7 +84,7 @@ function ProjectGallery({
               <span>{shot.caption}</span>
               {total > 1 && (
                 <span className="pm-gallery-count" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                  {i + 1} of {total}
                 </span>
               )}
             </figcaption>
@@ -101,7 +101,8 @@ function ProjectGallery({
             disabled={index === 0}
             aria-label="Previous screenshot"
           >
-            <ChevronLeft size={16} strokeWidth={2} />
+            <GlassSurface bevel={13} depth={20} />
+            <ChevronLeft size={18} strokeWidth={2} />
           </button>
           <button
             type="button"
@@ -110,7 +111,8 @@ function ProjectGallery({
             disabled={index === total - 1}
             aria-label="Next screenshot"
           >
-            <ChevronRight size={16} strokeWidth={2} />
+            <GlassSurface bevel={13} depth={20} />
+            <ChevronRight size={18} strokeWidth={2} />
           </button>
         </>
       )}
@@ -211,6 +213,9 @@ function CopyProjectLinkButton({ slug }: { slug: string }) {
   );
 }
 
+const stackList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+const listOf = (items: string[]) => stackList.format(items);
+
 const subscribeNoop = () => () => {};
 
 function useIsClient() {
@@ -231,9 +236,8 @@ export default function ProjectModal({
   const reduce = useReducedMotion();
   const isClient = useIsClient();
 
-  useScrollLock(Boolean(project));
-  useFocusTrap(dialogRef, Boolean(project), onClose, { initialFocusRef: closeButtonRef });
-
+  // Declared before the focus trap: cleanups run in order, and focus can only
+  // return to the row that opened the dialog once the page is no longer inert.
   useEffect(() => {
     if (!project) return;
     const shell = document.querySelector<HTMLElement>(".site-shell");
@@ -243,14 +247,8 @@ export default function ProjectModal({
     };
   }, [project]);
 
-  const meta = project
-    ? [
-        project.year,
-        project.type,
-        project.finalProject ? "Final project" : null,
-        project.team ?? "Solo build",
-      ].filter(Boolean)
-    : [];
+  useScrollLock(Boolean(project));
+  useFocusTrap(dialogRef, Boolean(project), onClose, { initialFocusRef: closeButtonRef });
 
   if (!isClient) return null;
 
@@ -315,7 +313,8 @@ export default function ProjectModal({
               onClick={onClose}
               aria-label="Close project details"
             >
-              <X size={17} strokeWidth={1.75} />
+              <GlassSurface bevel={13} depth={20} />
+              <X size={18} strokeWidth={1.9} />
             </button>
 
             {(project.demo || project.video || project.gallery || project.image) && (
@@ -325,35 +324,20 @@ export default function ProjectModal({
             )}
 
             <div className="pm-body">
-              <p className="pm-meta">
-                <span className="status-dot" aria-hidden="true" />
-                <span>{project.status}</span>
-                {meta.map((m) => (
-                  <span key={m as string}>
-                    <span className="pm-meta-sep" aria-hidden="true">
-                      ·
-                    </span>
-                    {m}
-                  </span>
-                ))}
-              </p>
-              <h3 id="pm-title" className="pm-title">
+              <h2 id="pm-title" className="pm-title">
                 {project.name}
-              </h3>
-              <p className="pm-role">{project.role}</p>
-              {project.finalProject && <p className="pm-course">{project.finalProject}</p>}
-
+              </h2>
               <p className="pm-desc">{project.desc}</p>
 
-              <h4 className="eyebrow pm-label">Highlights</h4>
-              <ul className="pm-list">
+              <ul className="pm-list" aria-label="What I did">
                 {project.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
               </ul>
 
-              <h4 className="eyebrow pm-label">Stack</h4>
-              <TechList items={project.stack} className="pm-stack" />
+              <p className="pm-facts">
+                {project.role}, {project.year}. Built with {listOf(project.stack)}.
+              </p>
 
               <div className="pm-actions">
                 {project.url && (
@@ -364,18 +348,9 @@ export default function ProjectModal({
                     className="btn btn--solid"
                   >
                     {primaryLabel(project)}
-                    <ArrowUpRight
-                      size={15}
-                      strokeWidth={1.75}
-                      className="btn-icon-diag"
-                      aria-hidden="true"
-                    />
                   </a>
                 )}
                 <CopyProjectLinkButton key={project.slug} slug={project.slug} />
-                <button type="button" className="btn" onClick={onClose}>
-                  Close
-                </button>
               </div>
             </div>
           </motion.div>

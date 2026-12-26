@@ -1,23 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { education, profile } from "../lib/profile";
 import "./globals.css";
+import "./home.css";
 
-const geistSans = Geist({
-  variable: "--font-geist",
+/* One family at two widths: wide for display, normal for text. */
+const monaSans = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
 const description =
-  "Fullstack Software Developer and Computer Engineering student at Universitas Indonesia, building high-performance web applications, AI workflows, and distributed systems.";
+  "Fullstack developer in Jakarta. I design, build, and run websites for Indonesian businesses, and study Computer Engineering at Universitas Indonesia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -127,10 +124,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${geistSans.variable} ${geistMono.variable}`}
+      className={monaSans.variable}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col" style={{ position: "relative" }}>
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var m=localStorage.getItem("nico-portfolio-motion");if(m==="full"||m==="reduced")document.documentElement.dataset.motion=m;}catch(e){}`,

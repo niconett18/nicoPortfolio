@@ -6,7 +6,7 @@ Personal portfolio and engineering archive live at **[niconet.my.id](https://nic
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
 - **Styling:** Tailwind CSS v4 + OKLCH design tokens (`tokens.css`)
-- **Typography:** Geist & Geist Mono (`next/font`)
+- **Typography:** Mona Sans, wide for headings and normal for text (`next/font`)
 - **Assistant:** Streaming `/api/chat` route with multi-provider fallback and deterministic local project/profile engine
 - **Deployment:** Vercel (`main` branch)
 

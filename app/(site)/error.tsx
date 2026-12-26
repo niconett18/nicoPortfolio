@@ -9,20 +9,16 @@ export default function SiteError({
   reset: () => void;
 }) {
   return (
-    <section className="section status-page">
-      <div className="container status-page-inner">
-        <p className="eyebrow status-page-code">Unexpected error</p>
-        <h1 className="sec-title">
-          Something interrupted this view.
-          <br />
-          <span className="sec-title-muted">You can reload or return home.</span>
-        </h1>
-        <div className="hero-actions">
+    <section className="section section--page status-page" data-tone="light">
+      <div className="container">
+        <h1 className="sec-title">This page failed to load</h1>
+        <p className="sec-lead">Try again. If it keeps failing, the home page still works.</p>
+        <div className="status-actions">
           <button type="button" className="btn btn--solid" onClick={reset}>
-            Try Again
+            Try again
           </button>
           <Link href="/" className="btn">
-            Back to Home
+            Go to the home page
           </Link>
         </div>
       </div>

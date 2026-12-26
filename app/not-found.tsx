@@ -4,24 +4,18 @@ import SiteShell from "../components/SiteShell";
 export default function NotFound() {
   return (
     <SiteShell>
-      <section className="section status-page">
-        <div className="container status-page-inner">
-          <p className="eyebrow status-page-code">404 · Page not found</p>
-          <h1 className="sec-title">
-            Nothing at this address.
-            <br />
-            <span className="sec-title-muted">Try heading back home.</span>
-          </h1>
+      <section className="section section--page status-page" data-tone="light">
+        <div className="container">
+          <h1 className="sec-title">Page not found</h1>
           <p className="sec-lead">
-            The link may have moved or been mistyped. Everything shipped lives on the main index and
-            projects archive.
+            There&apos;s no page at this address. The link may have moved or been mistyped.
           </p>
-          <div className="hero-actions">
+          <div className="status-actions">
             <Link href="/" className="btn btn--solid">
-              Back to Home
+              Go to the home page
             </Link>
             <Link href="/projects" className="btn">
-              Browse All Projects
+              See all projects
             </Link>
           </div>
         </div>

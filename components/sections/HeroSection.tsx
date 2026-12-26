@@ -1,44 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight, Send } from "lucide-react";
 import { IoMail } from "react-icons/io5";
 import { SiGithub, SiInstagram } from "react-icons/si";
 import portraitSrc from "../../assets/portrait.png";
-import { EASE_OUT } from "../../lib/animations";
 import { profile, socials } from "../../lib/profile";
-import useReducedMotion from "../../lib/useReducedMotion";
-import FadeIn from "../motion/FadeIn";
-import RevealText from "../motion/RevealText";
+import MotionNote from "../motion/MotionNote";
+import Pulled from "../motion/Pulled";
+import Stretch from "../motion/Stretch";
 import { scrollToSection } from "../nav/scrollToSection";
 
 const SOCIAL_ICONS = { GitHub: SiGithub, Email: IoMail, Instagram: SiInstagram } as const;
 const SOCIAL_ORDER = ["GitHub", "Email", "Instagram"] as const;
 
+/** The figure's own outline inside the file, which has empty space around it. */
+const FIGURE = { x: 284 / 1297, y: 319 / 1824, w: 734 / 1297, h: 1505 / 1824 };
+
 export default function HeroSection() {
-  const reduce = useReducedMotion();
-
-  // Subtle spring-damped pointer depth on desktop (Emil Kowalski useSpring recipe).
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 120, damping: 20, mass: 0.6 });
-  const springY = useSpring(rawY, { stiffness: 120, damping: 20, mass: 0.6 });
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(nx * 10);
-    rawY.set(ny * 7);
-  };
-
-  const handlePointerLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-  };
-
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     scrollToSection(id);
@@ -46,42 +24,22 @@ export default function HeroSection() {
   };
 
   return (
-    <section
-      id="hero"
-      className="hero"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-    >
-      <div className="hero-inner">
+    <section id="hero" className="hero" data-tone="dark">
+      <div className="hero-inner container">
         <div className="hero-copy">
-          <FadeIn onMount delay={0.02}>
-            <p className="status">
-              <span className="status-dot status-dot--live" aria-hidden="true" />
-              {profile.status}
-            </p>
-          </FadeIn>
+          <p className="hero-status">{profile.status}</p>
           <h1 className="hero-name">
-            <RevealText text={profile.shortName} delay={0.04} stagger={0.055} />
+            <Stretch text={profile.shortName} on="load" />
           </h1>
-          <p className="hero-role">
-            <RevealText text={profile.subtitle} delay={0.11} stagger={0.024} />
-          </p>
-          <FadeIn onMount delay={0.16} className="hero-actions">
-            <a href="#contact" onClick={goTo("contact")} className="btn btn--solid">
-              <Send size={15} strokeWidth={1.75} aria-hidden="true" />
-              Get In Touch
+          <p className="hero-role">{profile.subtitle}</p>
+          <p className="hero-intro">{profile.intro}</p>
+          <div className="hero-actions">
+            <a href="#projects" onClick={goTo("projects")} className="btn btn--solid">
+              See the work
             </a>
-            <a href="#projects" onClick={goTo("projects")} className="btn">
-              View Projects
-              <ArrowUpRight
-                size={15}
-                strokeWidth={1.75}
-                className="btn-icon-diag"
-                aria-hidden="true"
-              />
+            <a href="#contact" onClick={goTo("contact")} className="btn">
+              Get in touch
             </a>
-          </FadeIn>
-          <FadeIn onMount delay={0.2}>
             <ul className="hero-socials" aria-label="Elsewhere">
               {SOCIAL_ORDER.map((label) => {
                 const link = socials.find((s) => s.label === label)!;
@@ -91,9 +49,7 @@ export default function HeroSection() {
                   <li key={label}>
                     <a
                       href={link.href}
-                      aria-label={
-                        label === "Email" ? `Email ${link.value}` : `${label}: ${link.value}`
-                      }
+                      aria-label={label === "Email" ? `Email ${link.value}` : `${label}: ${link.value}`}
                       title={label}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
@@ -103,38 +59,19 @@ export default function HeroSection() {
                 );
               })}
             </ul>
-          </FadeIn>
+          </div>
+          <MotionNote />
         </div>
 
-        <motion.div
-          className="hero-portrait"
-          style={reduce ? undefined : { x: springX, y: springY }}
-          initial={
-            reduce
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 1.03, clipPath: "inset(10% 0% 0% 0%)" }
-          }
-          animate={
-            reduce
-              ? { opacity: 1, transition: { duration: 0.16 } }
-              : {
-                  opacity: 1,
-                  scale: 1,
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  transition: { duration: 0.52, ease: EASE_OUT, delay: 0.06 },
-                }
-          }
-        >
+        <Pulled mode="portrait" crop={FIGURE} settle={0.68} strip={7} seed={4} className="hero-figure">
           <Image
             src={portraitSrc}
             alt={`Portrait of ${profile.name}`}
-            priority
+            preload
             fetchPriority="high"
-            placeholder="blur"
-            className="hero-portrait-img"
-            sizes="(min-width: 900px) 22rem, 62vw"
+            sizes="(min-width: 768px) 32rem, 18rem"
           />
-        </motion.div>
+        </Pulled>
       </div>
     </section>
   );

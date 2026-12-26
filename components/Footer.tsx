@@ -1,43 +1,40 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile, socials } from "../lib/profile";
 import MotionToggle from "./motion/MotionToggle";
 
-export default function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-top">
-          <div>
-            <p className="footer-name">{profile.name}</p>
-            <p className="footer-sub">{profile.subtitle} · Universitas Indonesia</p>
-          </div>
+const DARK_PAGES = ["/", "/projects", "/contact"];
+const SHOWS_PROJECTS = ["/", "/projects"];
+/** The contact section right above already lists these. */
+const ENDS_WITH_CONTACT = ["/", "/contact"];
 
-          <nav className="footer-nav" aria-label="Footer navigation">
-            <Link href="/about">About</Link>
-            <Link href="/projects">Projects</Link>
-            <Link href="/contact">Contact</Link>
-            {socials
+export default function Footer() {
+  const pathname = usePathname();
+
+  return (
+    <footer className="footer" data-tone={DARK_PAGES.includes(pathname) ? "dark" : "light"}>
+      <div className="container footer-line">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <nav className="footer-nav" aria-label="Footer navigation">
+          {!SHOWS_PROJECTS.includes(pathname) && (
+            <Link href="/projects" className="text-link">
+              All projects
+            </Link>
+          )}
+          {!ENDS_WITH_CONTACT.includes(pathname) &&
+            socials
               .filter((s) => s.label !== "Email")
               .map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="text-link">
                   {s.label}
                 </a>
               ))}
-          </nav>
-        </div>
-
-        <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. All rights reserved.
-          </p>
-          <div className="footer-meta">
-            <span>{profile.location}</span>
-            <span className="footer-meta-sep" aria-hidden="true">
-              ·
-            </span>
-            <MotionToggle />
-          </div>
-        </div>
+          <MotionToggle />
+        </nav>
       </div>
     </footer>
   );

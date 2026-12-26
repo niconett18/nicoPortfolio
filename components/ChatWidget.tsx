@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, MessageCircle, RotateCcw, Send, User, X } from "lucide-react";
+import { ArrowUp, MessageCircle, RotateCcw, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { EASE_OUT, ICON_MORPH_VARIANTS, popoverPanel } from "../lib/animations";
 import { CLOSE_CHAT_EVENT, OPEN_CHAT_EVENT } from "../lib/chatEvents";
 import { useFocusTrap } from "../lib/useFocusTrap";
+import GlassSurface from "./glass/GlassSurface";
 
 interface Message {
   role: "user" | "assistant";
@@ -192,12 +193,13 @@ export default function ChatWidget() {
       <button
         ref={launcherRef}
         type="button"
-        className="chat-launcher"
+        className="dock-chat"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="chat-widget-panel"
-        aria-label={open ? "Close chat" : "Open chat with Nicholas's portfolio assistant"}
+        aria-label={open ? "Close chat" : "Ask the portfolio assistant"}
       >
+        <GlassSurface bevel={18} depth={30} />
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={open ? "close" : "open"}
@@ -232,8 +234,7 @@ export default function ChatWidget() {
           >
             <div className="chat-panel-head">
               <div className="chat-panel-title">
-                <span className="status-dot" aria-hidden="true" />
-                <p className="mono-label mono-label--accent">Portfolio Assistant</p>
+                <p>Portfolio assistant</p>
               </div>
               <div className="chat-panel-tools">
                 {messages.length > 1 && (
@@ -268,9 +269,6 @@ export default function ChatWidget() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT } }}
                 >
-                  <span className="chat-msg-avatar" aria-hidden="true">
-                    {msg.role === "assistant" ? <Bot size={14} /> : <User size={14} />}
-                  </span>
                   <div className="chat-msg-bubble">
                     <ReactMarkdown
                       components={{
@@ -305,9 +303,6 @@ export default function ChatWidget() {
 
               {loading && (
                 <div className="chat-msg chat-msg--assistant" role="status" aria-label="Assistant is typing">
-                  <span className="chat-msg-avatar" aria-hidden="true">
-                    <Bot size={14} />
-                  </span>
                   <div className="chat-msg-bubble">
                     <span className="chat-dots" aria-hidden="true">
                       <span className="chat-dot" />
@@ -327,7 +322,7 @@ export default function ChatWidget() {
                 id="chat-widget-input"
                 ref={inputRef}
                 className="chat-input"
-                placeholder="Ask about projects, stack, or availability..."
+                placeholder="Ask about a project"
                 rows={1}
                 maxLength={600}
                 value={input}
@@ -343,7 +338,7 @@ export default function ChatWidget() {
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
               >
-                <Send size={15} strokeWidth={2} />
+                <ArrowUp size={18} strokeWidth={2} />
               </button>
             </form>
           </motion.div>

@@ -1,18 +1,21 @@
+import Edge from "../../components/motion/Edge";
 import HashScrollHandler from "../../components/nav/HashScrollHandler";
-import HeroSection from "../../components/sections/HeroSection";
 import AboutSection from "../../components/sections/AboutSection";
-import ExperienceSection from "../../components/sections/ExperienceSection";
-import ProjectsSection from "../../components/sections/ProjectsSection";
 import ContactSection from "../../components/sections/ContactSection";
+import ExperienceSection from "../../components/sections/ExperienceSection";
+import HeroSection from "../../components/sections/HeroSection";
+import ProjectsSection from "../../components/sections/ProjectsSection";
 
 export default function HomePage() {
   return (
     <>
       <HashScrollHandler />
       <HeroSection />
+      <ProjectsSection />
+      <Edge to="light" />
       <AboutSection />
       <ExperienceSection />
-      <ProjectsSection />
+      <Edge to="dark" />
       <ContactSection />
     </>
   );

@@ -1,30 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-const formatter = new Intl.DateTimeFormat("en-US", {
+const formatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jakarta",
   hour: "2-digit",
   minute: "2-digit",
-  second: "2-digit",
-  hour12: true,
 });
 
-/** Live local time in Jakarta. Renders a placeholder until mounted so SSR and hydration agree. */
-export default function JakartaClock({ className }: { className?: string }) {
-  const [time, setTime] = useState<string | null>(null);
+function subscribe(onTick: () => void) {
+  const id = setInterval(onTick, 5000);
+  return () => clearInterval(id);
+}
 
-  useEffect(() => {
-    const tick = () => setTime(formatter.format(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className={className}>
-      <span className="clock-time">{time ?? "--:--:-- --"}</span>
-      <span className="clock-zone">WIB</span>
-    </span>
+/** Current time in Jakarta. Blank on the server so hydration always agrees. */
+export default function JakartaClock({ className = "" }: { className?: string }) {
+  const time = useSyncExternalStore(
+    subscribe,
+    () => formatter.format(new Date()),
+    () => "--:--",
   );
+  return <span className={`clock ${className}`.trim()}>{time} WIB</span>;
 }

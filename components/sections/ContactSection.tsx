@@ -2,21 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Copy, Mail, MessageCircle } from "lucide-react";
-import { SiGithub, SiInstagram } from "react-icons/si";
+import { Check, Copy } from "lucide-react";
 import { ICON_MORPH_VARIANTS } from "../../lib/animations";
 import { openChat } from "../../lib/chatEvents";
 import { profile, socials } from "../../lib/profile";
-import FadeIn from "../motion/FadeIn";
 import JakartaClock from "../ui/JakartaClock";
+import Stretch from "../motion/Stretch";
+import SectionHead from "../ui/SectionHead";
 
-const ICONS = {
-  Email: Mail,
-  GitHub: SiGithub,
-  Instagram: SiInstagram,
-} as const;
+const [MAILBOX, MAIL_HOST] = profile.email.split("@");
+const ELSEWHERE = socials.filter((s) => s.label !== "Email");
 
-function CopyButton({ value, label }: { value: string; label: string }) {
+function CopyEmailButton() {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,33 +26,37 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard blocked; anchor remains clickable.
+      // Clipboard blocked; the address itself is still a mailto link.
     }
   };
 
   return (
-    <button
-      type="button"
-      className="icon-btn"
-      onClick={copy}
-      aria-label={copied ? `${label} copied` : `Copy ${label}`}
-      title={copied ? "Copied" : "Copy"}
-    >
+    <button type="button" className="btn btn--solid contact-copy" onClick={copy}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={copied ? "copied" : "copy"}
-          className="icon-morph-slot"
+          className="btn-morph-inner"
           variants={ICON_MORPH_VARIANTS}
           initial="initial"
           animate="animate"
           exit="exit"
         >
-          {copied ? <Check size={15} strokeWidth={1.9} /> : <Copy size={15} strokeWidth={1.75} />}
+          {copied ? (
+            <>
+              <Check size={16} strokeWidth={2} aria-hidden="true" />
+              Copied
+            </>
+          ) : (
+            <>
+              <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
+              Copy email
+            </>
+          )}
         </motion.span>
       </AnimatePresence>
     </button>
@@ -63,61 +64,42 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 export default function ContactSection({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
-
   return (
-    <section id="contact" className="section section--contact">
-      <div className="container contact-grid">
-        <FadeIn className="contact-main">
-          <Heading className="sec-title">Let&apos;s Connect</Heading>
-          <p className="contact-lead">
-            Open to collaborations, internships, and interesting product work. Drop a line and I
-            usually reply within a day.
-          </p>
+    <section
+      id="contact"
+      className={`section contact${standalone ? " section--page" : ""}`}
+      data-tone="dark"
+    >
+      <div className="container">
+        <SectionHead
+          title="Write to me"
+          lead="Open to freelance projects, internships, and collaborations. I usually reply within a day."
+          level={standalone ? "h1" : "h2"}
+        />
+
+        <a href={`mailto:${profile.email}`} className="contact-address" aria-label={profile.email}>
+          <Stretch text={`${MAILBOX} @${MAIL_HOST}`} on={standalone ? "load" : "scroll"} />
+        </a>
+
+        <div className="contact-foot">
           <div className="contact-actions">
-            <a href={`mailto:${profile.email}`} className="btn btn--solid">
-              <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
-              Send an Email
-            </a>
-            <button type="button" className="btn btn--ghost" onClick={openChat}>
-              <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
+            <CopyEmailButton />
+            <button type="button" className="btn" onClick={openChat}>
               Ask my AI assistant
             </button>
           </div>
-          <p className="contact-where">
-            <span className="status">
-              <span className="status-dot status-dot--live" aria-hidden="true" />
-              {profile.status}
-            </span>
-            <span className="contact-where-sep" aria-hidden="true">
-              ·
-            </span>
-            <span>
-              {profile.location}, <JakartaClock className="clock clock--inline" />
-            </span>
-          </p>
-        </FadeIn>
-
-        <div className="contact-links">
-          <ul>
-            {socials.map((s, idx) => {
-              const Icon = ICONS[s.label];
-              return (
-                <FadeIn as="li" key={s.label} delay={0.05 + idx * 0.05} className="contact-link">
-                  <Icon className="contact-link-icon" aria-hidden="true" />
-                  <a
-                    href={s.href}
-                    {...(s.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    {s.value}
-                  </a>
-                  <CopyButton value={s.value} label={s.label} />
-                </FadeIn>
-              );
-            })}
+          <ul className="contact-links">
+            {ELSEWHERE.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-link">
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
+          <p className="contact-time">
+            It&apos;s <JakartaClock /> in Jakarta
+          </p>
         </div>
       </div>
     </section>

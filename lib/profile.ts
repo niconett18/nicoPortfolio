@@ -9,6 +9,7 @@ export const profile = {
   monogram: "NE",
   title: "Fullstack Developer",
   subtitle: "Fullstack Developer & Computer Engineering Student",
+  intro: "I design, build, and run websites for Indonesian businesses.",
   location: "Jakarta, Indonesia",
   email: "nicholasedmund18@gmail.com",
   github: "https://github.com/niconett18",
@@ -18,27 +19,11 @@ export const profile = {
 };
 
 export const about = {
-  headline: "Minimalist by design.",
-  headlineMuted: "Maximalist in performance.",
+  headline: "About me",
   lead:
-    "Computer Engineering student at Universitas Indonesia, building sharp, high-performance web applications and distributed systems with precision engineering and modern tooling.",
+    "On client projects I do the whole job: requirements, design, frontend, backend, payments, shipping, and hosting.",
   body:
-    "Engineering scalable products at the intersection of resilient backend architecture, applied AI workflows, and restrained frontend execution.",
-  facts: [
-    {
-      label: "Focus",
-      value: "Next.js & TypeScript web platforms, backend systems, and applied AI workflows.",
-    },
-    {
-      label: "Education",
-      value: "Computer Engineering",
-      meta: "Universitas Indonesia · expected 2028",
-    },
-    {
-      label: "Currently",
-      value: "Shipping production client commerce platforms and building distributed systems.",
-    },
-  ],
+    "University work has taken me further down the stack. So far I have built streaming pipelines on Spark and Kafka, an AI triage worker, Cisco networks, and part of a packet processor in VHDL.",
 };
 
 export type Experience = {
@@ -57,9 +42,9 @@ export const experience: Experience[] = [
     period: "2024 to Present",
     startYear: "2024",
     bullets: [
-      "Designed and developed ClariPet, Prime Capital Ledger, sumopower.id, and cloudream.id from scratch, covering UI/UX, frontend, backend, payments, shipping, and deployment.",
-      "Managed full project lifecycle: client requirements gathering, architecture, implementation, security hardening, and domain/hosting setup.",
-      "Delivered all client platforms as solo builds, owning code quality, performance, and production handover end to end.",
+      "Designed and built ClariPet, Prime Capital Ledger, sumopower.id, and cloudream.id from scratch, covering UI/UX, frontend, backend, payments, shipping, and deployment.",
+      "Gathered the requirements, planned the architecture, hardened the security, and set up the domains and hosting.",
+      "Worked solo on every client site, up to and including the handover.",
     ],
   },
   {
@@ -68,8 +53,8 @@ export const experience: Experience[] = [
     period: "Feb 2025 to Present",
     startYear: "2025",
     bullets: [
-      "Promoted from Creative Marketing Staff based on strong performance; now mentor junior staff and oversee event promotions.",
-      "Lead the creative team in digital marketing strategy, content planning, copywriting, and branding campaigns.",
+      "Promoted from Creative Marketing Staff. I now mentor junior staff and oversee event promotions.",
+      "I lead the creative team on digital marketing, content planning, copywriting, and branding campaigns.",
     ],
   },
 ];
@@ -80,13 +65,13 @@ export const education = {
   period: "2024 to 2028",
   current: true,
   detail:
-    "Focused on software engineering, distributed data pipelines, computer networks, and digital hardware design alongside active client work.",
+    "Software engineering, distributed data pipelines, computer networks, and digital hardware design, alongside client work.",
 };
 
 export const skillGroups = [
   {
-    label: "Frontend",
-    items: ["Next.js", "React", "TypeScript", "TailwindCSS", "Vite", "Framer Motion"],
+    label: "Frontend & Design",
+    items: ["Next.js", "React", "TypeScript", "TailwindCSS", "Vite", "Framer Motion", "Figma", "UI/UX"],
   },
   {
     label: "Backend & Data",
@@ -95,6 +80,8 @@ export const skillGroups = [
       "Fastify",
       "Express",
       "FastAPI",
+      "Python",
+      "Java",
       "Spring Boot",
       "PostgreSQL",
       "Supabase",
@@ -109,8 +96,8 @@ export const skillGroups = [
     items: ["Cloudflare", "Docker", "Linux", "Vercel", "Git", "CI/CD", "Cisco IOS", "Ansible"],
   },
   {
-    label: "Systems & Design",
-    items: ["Python", "Java", "C", "C++", "VHDL", "Figma", "UI/UX"],
+    label: "Hardware & Low Level",
+    items: ["C", "C++", "VHDL"],
   },
 ];
 

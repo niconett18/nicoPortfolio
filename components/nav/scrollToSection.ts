@@ -1,25 +1,15 @@
-function headerOffsetPx(): number {
-  const header = document.querySelector<HTMLElement>(".header");
-  const height = header?.getBoundingClientRect().height ?? 64;
-  return height + 20;
+/** Mirrors `useReducedMotion` for code that runs outside React. */
+function prefersLessMotion(): boolean {
+  const chosen = document.documentElement.dataset.motion;
+  if (chosen === "full") return false;
+  if (chosen === "reduced") return true;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/**
- * Scroll smoothly to a section by id using native browser scrolling,
- * respecting prefers-reduced-motion with zero background RAF overhead.
- */
+/** Bring a section to the top of the screen. Its own spacing keeps the heading clear of the menu. */
 export function scrollToSection(id: string, opts?: { immediate?: boolean }): void {
-  const el = document.getElementById(id);
-  if (!el) return;
-
-  const prefersReduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const instant = Boolean(opts?.immediate || prefersReduced);
-  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffsetPx());
-
-  window.scrollTo({
-    top,
-    behavior: instant ? "auto" : "smooth",
+  document.getElementById(id)?.scrollIntoView({
+    block: "start",
+    behavior: opts?.immediate || prefersLessMotion() ? "auto" : "smooth",
   });
 }

@@ -4,7 +4,7 @@ import ProjectsSection from "../../../components/sections/ProjectsSection";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Production e-commerce platforms, applied AI systems, distributed streaming pipelines, and hardware/network engineering builds.",
+    "Client e-commerce sites, AI tools, streaming data pipelines, and network and hardware projects by Nicholas Edmund Tanaka.",
   alternates: { canonical: "/projects" },
 };
 

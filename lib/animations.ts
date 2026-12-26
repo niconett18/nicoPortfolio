@@ -30,7 +30,7 @@ export const ICON_MORPH_VARIANTS = {
 
 /** Origin-aware floating popover (scales from bottom-right trigger). */
 export const popoverPanel = {
-  hidden: { opacity: 0, y: 10, scale: 0.95 },
+  hidden: { opacity: 0, y: -10, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
@@ -39,7 +39,7 @@ export const popoverPanel = {
   },
   exit: {
     opacity: 0,
-    y: 6,
+    y: -6,
     scale: 0.97,
     transition: { duration: 0.15, ease: EASE_OUT },
   },
