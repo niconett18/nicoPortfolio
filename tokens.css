@@ -33,6 +33,8 @@
   --glass-frost-dark: oklch(19% 0.002 90 / 0.6);
   --glass-fallback-light: oklch(97.6% 0.002 90 / 0.78);
   --glass-fallback-dark: oklch(20% 0.002 90 / 0.76);
+  --glass-solid-light: oklch(96.8% 0.002 90 / 0.95);
+  --glass-solid-dark: oklch(23% 0.002 90 / 0.95);
   --glass-shine: oklch(100% 0 0 / 0.9);
   --glass-shine-soft: oklch(100% 0 0 / 0.38);
   --glass-shade: oklch(17% 0.002 90 / 0.16);
@@ -101,6 +103,8 @@
   /* What the menu covers at the top of the screen, with its gap on both sides */
   --dock-space: calc(var(--dock-h) + var(--dock-gap) * 2 + var(--safe-top));
   --page-top: calc(var(--safe-top) + clamp(7rem, 13vw, 11rem));
+  /* Above a section's heading. The menu lies over the top of whatever section you jump to. */
+  --section-top: max(var(--dock-space) + var(--space-md), min(12vw, 10rem));
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);

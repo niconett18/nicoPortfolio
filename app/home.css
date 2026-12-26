@@ -74,6 +74,19 @@
   }
 }
 
+/* On a phone, words are read low on the screen too, so they are open soon after they come in. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) {
+    .stretch--scroll .stretch-letter::after {
+      animation-range: entry calc(var(--i) / var(--n) * 50%) cover calc(9% + var(--i) / var(--n) * 7%);
+    }
+
+    .contact-address .stretch-letter::after {
+      animation-range-end: cover calc(4rem + var(--i) / var(--n) * 4rem);
+    }
+  }
+}
+
 /* ============================================================
    Pictures pulled into place
    ============================================================ */
@@ -345,6 +358,7 @@
 
 .tile-short {
   color: var(--ink-2);
+  text-wrap: balance;
 }
 
 /* ============================================================
@@ -392,7 +406,7 @@
   }
 
   .edge + .section {
-    padding-top: calc(var(--dock-space) + var(--space-md));
+    padding-top: min(var(--section-top), var(--dock-space) + var(--space-md));
   }
 
   .section:has(+ .edge) {
@@ -490,8 +504,13 @@
     margin-inline: calc(var(--pad-x) * -1);
   }
 
+  /* Low, and closed by the middle of the screen, so no strips are left standing while reading. */
   .edge {
-    height: 30svh;
+    height: clamp(5rem, 14svh, 7rem);
+  }
+
+  .edge span {
+    animation-range: entry calc(var(--late) * 60%) cover calc(24% + var(--late) * 18%);
   }
 }
 
@@ -509,7 +528,7 @@
   }
 
   html:not([data-motion="full"]) .edge + .section {
-    padding-top: max(var(--dock-space) + var(--space-md), min(12vw, 10rem));
+    padding-top: var(--section-top);
   }
 
   html:not([data-motion="full"]) .section:has(+ .edge) {
@@ -527,7 +546,7 @@ html[data-motion="reduced"] .edge {
 }
 
 html[data-motion="reduced"] .edge + .section {
-  padding-top: max(var(--dock-space) + var(--space-md), min(12vw, 10rem));
+  padding-top: var(--section-top);
 }
 
 html[data-motion="reduced"] .section:has(+ .edge) {

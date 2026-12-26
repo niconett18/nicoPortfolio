@@ -7,7 +7,10 @@ import useReducedMotion from "../../lib/useReducedMotion";
 type PulledProps = {
   /** One `next/image`. It stays in the page for screen readers and for when motion is off. */
   children: ReactNode;
-  /** "scroll" settles as it comes into view. "portrait" forms on load and lets go as it leaves. */
+  /**
+   * "scroll" settles with the scroll position, or on phones by itself once it is in view.
+   * "portrait" forms on load and lets go as it leaves.
+   */
   mode: "scroll" | "portrait";
   /** Pull into place on mounting, after this many ms, instead of waiting for a scroll. */
   enterAfter?: number;
@@ -20,7 +23,10 @@ type PulledProps = {
 
 const INTRO_MS = 1900;
 const ENTER_MS = 1300;
+const PHONE_ENTER_MS = 1000;
 const FLINCH_MS = 900;
+/** Phones show one picture at a time, so none may be left half done where the scrolling stops. */
+const PHONE = "(max-width: 47.99rem), (pointer: coarse)";
 /** The right-hand picture of a pair starts when the left-hand one is nearly done. */
 const NEXT_COLUMN_MS = 480;
 const COLUMN_LAG = 0.35;
@@ -79,11 +85,13 @@ export default function Pulled({
     if (reduce && mode === "scroll") return;
 
     const pull = new Pull(canvas, image, { crop, strip, settle, seed, sweep: mode === "scroll" });
-    const plays = !reduce && (mode === "portrait" || enterAfter !== undefined);
-    const introMs = mode === "portrait" ? INTRO_MS : ENTER_MS;
+    const alone = mode === "scroll" && window.matchMedia(PHONE).matches;
+    const plays = !reduce && (mode === "portrait" || enterAfter !== undefined || alone);
+    const introMs = mode === "portrait" ? INTRO_MS : alone ? PHONE_ENTER_MS : ENTER_MS;
     // Someone who just chose a category is waiting for it, so those start fast.
     const introEase = mode === "portrait" ? easeInOut : easeOut;
     let ready = false;
+    let gone = false;
     let near = false;
     let frame = 0;
     let before = 0;
@@ -95,13 +103,16 @@ export default function Pulled({
     const tick = (now: number) => {
       frame = 0;
       if (!ready) return;
-      const goal = reduce ? 1 : goalFor(mode, box);
+      const goal = reduce || alone ? 1 : goalFor(mode, box);
       const elapsed = Math.min(now - before, 48);
       before = now;
       if (introStart === null) {
         const rect = box.getBoundingClientRect();
+        if (alone && rect.top > window.innerHeight * 0.92) return;
         const wait = mode === "scroll" && isPaired(rect) ? columnOf(rect) * NEXT_COLUMN_MS : 0;
-        introStart = now + (enterAfter ?? 0) + wait;
+        // Coming back up to a picture that was skipped: it is simply there.
+        introStart = alone && rect.top < 0 ? now - introMs : now + (enterAfter ?? 0) + wait;
+        if (introStart < now) shown = 1;
       }
 
       let busy = false;
@@ -129,13 +140,25 @@ export default function Pulled({
 
     const measure = () => {
       ready = pull.measure();
-      if (!ready) return;
+      if (!ready) {
+        delete box.dataset.state;
+        return;
+      }
       if (introStart === null) {
         shown = reduce ? 1 : plays ? 0 : goalFor(mode, box);
       }
       pull.draw(shown);
       box.dataset.state = mode === "portrait" || shown < 1 ? "pulled" : "settled";
       request();
+    };
+
+    /** Safari calls a picture loaded before it can be drawn, so it has to be unpacked first. */
+    const prepare = () => {
+      if (!image.complete || !image.naturalWidth) return;
+      const next = () => {
+        if (!gone) measure();
+      };
+      image.decode().then(next, next);
     };
 
     const flinch = (e: Event) => {
@@ -159,14 +182,14 @@ export default function Pulled({
       },
       { rootMargin: "20% 0px" },
     );
-    const sized = new ResizeObserver(measure);
+    const sized = new ResizeObserver(prepare);
     const host = box.closest<HTMLElement>("[data-pull-host]");
 
     // The canvas is still empty here: nothing shows until there is something to pull.
-    if (plays && mode === "scroll") box.dataset.state = "pulled";
+    if (plays) box.dataset.state = "pulled";
     seen.observe(box);
     sized.observe(box);
-    image.addEventListener("load", measure);
+    image.addEventListener("load", prepare);
     image.addEventListener("error", lost);
     canvas.addEventListener("contextlost", lost);
     canvas.addEventListener("contextrestored", measure);
@@ -177,10 +200,11 @@ export default function Pulled({
     }
 
     return () => {
+      gone = true;
       cancelAnimationFrame(frame);
       seen.disconnect();
       sized.disconnect();
-      image.removeEventListener("load", measure);
+      image.removeEventListener("load", prepare);
       image.removeEventListener("error", lost);
       canvas.removeEventListener("contextlost", lost);
       canvas.removeEventListener("contextrestored", measure);

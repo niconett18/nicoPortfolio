@@ -267,6 +267,26 @@ html.modal-open body {
   opacity: 0.35;
 }
 
+/* On a phone the menu lies over whatever is being read, so there it is nearly solid. */
+@media (max-width: 47.99rem) {
+  .dock-bar > .glass,
+  .dock-chat > .glass {
+    background-color: var(--glass-solid-light);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  [data-tone="dark"] .dock-bar > .glass,
+  [data-tone="dark"] .dock-chat > .glass {
+    background-color: var(--glass-solid-dark);
+  }
+
+  .dock-bar > .glass::before,
+  .dock-chat > .glass::before {
+    display: none;
+  }
+}
+
 .glass-defs {
   position: absolute;
   width: 0;
@@ -582,14 +602,24 @@ html.modal-open body {
    Sections
    ============================================================ */
 .section {
-  /* The menu lies over the top of whatever section you jump to. */
-  padding-block: max(var(--dock-space) + var(--space-md), min(12vw, 10rem)) clamp(4rem, 9vw, 7rem);
+  padding-block: var(--section-top) clamp(4rem, 9vw, 7rem);
   background-color: var(--bg);
   color: var(--ink);
 }
 
 .section--page {
   padding-top: var(--page-top);
+}
+
+/* A phone has no room to spare above a heading, so there a jump stops early to clear the menu. */
+@media (max-width: 767px) {
+  :root {
+    --section-top: var(--space-xl);
+  }
+
+  .section {
+    scroll-margin-top: calc(var(--dock-space) + var(--space-md) - var(--section-top));
+  }
 }
 
 .sec-title {

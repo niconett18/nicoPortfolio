@@ -59,6 +59,20 @@ function fadeStrip(): HTMLCanvasElement {
 }
 
 let sharedFade: HTMLCanvasElement | undefined;
+let sharedProbe: CanvasRenderingContext2D | null | undefined;
+
+/** Whether nothing was drawn. A browser may skip a picture it has not unpacked yet, without an error. */
+function isBlank(canvas: HTMLCanvasElement): boolean {
+  if (sharedProbe === undefined) {
+    const probe = document.createElement("canvas");
+    probe.width = probe.height = 4;
+    sharedProbe = probe.getContext("2d", { willReadFrequently: true });
+  }
+  if (!sharedProbe) return true;
+  sharedProbe.clearRect(0, 0, 4, 4);
+  sharedProbe.drawImage(canvas, 0, 0, 4, 4);
+  return sharedProbe.getImageData(0, 0, 4, 4).data.every((value) => value === 0);
+}
 
 /**
  * Draws a picture as if it were being pulled down into place. Each strip shows
@@ -79,7 +93,10 @@ export class Pull {
     this.ctx = canvas.getContext("2d");
   }
 
-  /** Redraws the source at the size it is shown. Call after the picture or the box changes. */
+  /**
+   * Redraws the source at the size it is shown. Call after the picture or the box changes.
+   * False means there is nothing to pull, so the picture itself has to be shown.
+   */
   measure(): boolean {
     const { canvas, image, raster, options } = this;
     const { naturalWidth: iw, naturalHeight: ih } = image;
@@ -99,6 +116,7 @@ export class Pull {
     raster
       .getContext("2d")
       ?.drawImage(image, -x * fullWidth, -y * fullHeight, fullWidth, fullHeight);
+    if (isBlank(raster)) return false;
     this.loose = lateness(Math.max(8, Math.round(width / options.strip)), options.seed ?? 1);
     this.swept = inOrder(this.loose);
     return true;
