@@ -50,6 +50,7 @@ FORMATTING RULES:
 - Never use em dashes or en dashes. Use commas, colons, or periods instead.
 - Always include a friendly closing sentence inviting follow-up questions.
 - When asked about client or fullstack web work, lead with ClariPet (his newest and most technically involved production commerce build), along with Prime Capital Ledger, sumopower.id, and cloudream.id.
+- When asked about games or real-time multiplayer work, lead with Mabaria (a team build, so credit the team and describe only the highlights as his own work), then YuSurg.
 - When asked about AI, systems, or university engineering work, highlight SIGAP, Rimula Agents (Top 10 finalist at UI Hackathon Incubate 2026), AegisFlight, IPv4 Packet Processor, YuSurg, and Cisco Networking Labs.
 
 ## Identity
@@ -160,7 +161,7 @@ function getProjectSummary(): string {
   return (
     `Nicholas has built **${plural(projects.length, "project")}** across web commerce, AI agents, distributed data, networking, and hardware: ` +
     `${plural(client, "client website")}, ${plural(academic, "academic engineering project")}, ` +
-    `${plural(hackathon, "hackathon build")} (a Top 10 finalist), ${plural(personal, "personal concept build")}, ` +
+    `${plural(hackathon, "hackathon build")} (a Top 10 finalist), ${plural(personal, "personal project")}, ` +
     `and ${plural(community, "community site")}. ${solo} of them were shipped end to end as solo builds.\n\n` +
     `His most frequent stack across projects includes ${techs}. ` +
     `Standout client builds include ${topClients.slice(0, -1).join(", ")}, and ${topClients[topClients.length - 1]}, ` +
@@ -301,7 +302,7 @@ export function respond(userMessage: string): string {
 
   return (
     `Here is what I can help you explore about Nicholas:\n\n` +
-    `- **Projects**: ask about ClariPet, SIGAP, Rimula Agents, AegisFlight, YuSurg, or request a full overview\n` +
+    `- **Projects**: ask about ClariPet, Mabaria, SIGAP, Rimula Agents, AegisFlight, YuSurg, or request a full overview\n` +
     `- **Tech stack**: frameworks, backend systems, data pipelines, and networking tools he uses\n` +
     `- **Experience & education**: freelance delivery and Computer Engineering at Universitas Indonesia\n` +
     `- **Contact**: how to reach him for freelance work or internships\n\n` +
