@@ -16,7 +16,7 @@ export type Project = {
   stack: string[];
   highlights: string[];
   featured: boolean;
-  /** Leads the work section: always large, with its demo playing in the tile. Keep it first in the list. */
+  /** Leads the work section, with its demo playing in the tile. Keep it first in the list. */
   highlight?: boolean;
   imageAlt: string;
   /** Static screenshot of the fully loaded site, served from /public. */
