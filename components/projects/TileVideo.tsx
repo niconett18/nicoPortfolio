@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "../../lib/useReducedMotion";
 
 /**
- * A silent demo over a tile's picture. It is only downloaded near the screen, and plays while
- * most of it is in view. The CSS hides it until the picture has been pulled into place.
+ * A silent demo over a tile's picture. It is only downloaded once half of it is in view, and
+ * stops when it leaves. The CSS hides it until the picture has been pulled into place.
  */
 export default function TileVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);

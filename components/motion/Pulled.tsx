@@ -48,7 +48,9 @@ function goalFor(mode: PulledProps["mode"], box: HTMLElement): number {
     return 1 - 0.85 * clamp(window.scrollY / (start + rect.height * 0.7));
   }
   const from = view * 0.98;
-  const to = Math.max(view * 0.08, view * 0.58 - rect.height / 2);
+  // On a tall screen the page can end before the last pictures get that far up, so they settle by its end.
+  const left = Math.max(0, document.documentElement.scrollHeight - view - window.scrollY);
+  const to = Math.min(from - 1, Math.max(view * 0.08, view * 0.58 - rect.height / 2, rect.top - left));
   const way = (from - rect.top) / (from - to);
   // A pair settles as one row from left to right, so the left picture goes first.
   return isPaired(rect)

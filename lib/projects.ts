@@ -16,12 +16,12 @@ export type Project = {
   stack: string[];
   highlights: string[];
   featured: boolean;
-  /** Leads the work section, with its demo playing in the tile. Keep it first in the list. */
-  highlight?: boolean;
   imageAlt: string;
   /** Static screenshot of the fully loaded site, served from /public. */
   image?: string;
-  /** Muted looping preview the card autoplays in place of the screenshot. */
+  /** Silent 16:9 loop that plays on the project's tile. Kept small, apart from the longer `demo` and `video`. */
+  cover: string;
+  /** Recorded play-through, played in the project popup. */
   video?: string;
   /** Recorded scroll-through of the live site, played in the project popup. */
   demo?: string;
@@ -54,9 +54,9 @@ export const projects: Project[] = [
       'Redesigned 60 games around a cloth simulation written in Rust, ready for the next release',
     ],
     featured: false,
-    highlight: true,
     imageAlt: 'Mabaria menu on the big screen: a game shown on a cinema cloth, four players in front of it, and a grid of games',
     image: '/projects/mabaria.webp',
+    cover: '/projects/covers/mabaria.mp4',
     demo: '/projects/mabaria-demo.mp4',
     team: 'Team of 4',
   },
@@ -80,6 +80,7 @@ export const projects: Project[] = [
     featured: true,
     imageAlt: 'ClariPet live website preview',
     image: '/projects/claripet.webp',
+    cover: '/projects/covers/claripet.mp4',
     demo: '/projects/claripet-demo.mp4',
   },
   {
@@ -102,6 +103,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'SIGAP civic reporting and AI triage workspace',
     image: '/projects/sigap.webp',
+    cover: '/projects/covers/sigap.mp4',
     gallery: [
       { src: '/projects/sigap.webp', caption: 'Public landing page introducing SIGAP and resident reporting entry' },
       { src: '/projects/sigap/admin-review.webp', caption: 'Admin triage workspace: AI-prepared ticket draft with confidence score and context check' },
@@ -133,6 +135,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'Rimula Agents comparing three skincare formulas by their chance of meeting the target',
     image: '/projects/rimula-candidates.webp',
+    cover: '/projects/covers/rimula-agents.mp4',
     video: '/projects/rimula.mp4',
     team: 'Team of 4, Codingbang',
   },
@@ -157,6 +160,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'Map of the airspace AegisFlight watches, with an 80 km zone around five airports',
     image: '/projects/aegisflight-airspace.webp',
+    cover: '/projects/covers/aegisflight.mp4',
     gallery: [
       { src: '/projects/aegisflight-airspace.webp', caption: 'The airspace it watches, 11°S to 8°N and 95°E to 141°E, with the 80 km zone around each airport drawn to scale' },
     ],
@@ -184,6 +188,7 @@ export const projects: Project[] = [
     imageAlt: 'Prime Capital Ledger live website preview',
     demo: '/projects/primecapitaledger-demo.mp4',
     image: '/projects/primecapitaledger.webp',
+    cover: '/projects/covers/prime-capital-ledger.mp4',
   },
   {
     id: 2,
@@ -206,6 +211,7 @@ export const projects: Project[] = [
     imageAlt: 'Sumopower live website preview',
     demo: '/projects/sumopower-demo.mp4',
     image: '/projects/sumopower.webp',
+    cover: '/projects/covers/sumopower.mp4',
   },
   {
     id: 9,
@@ -228,6 +234,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'YuSurg gameplay: a patient in a hospital room, a vitals chart, and a row of surgical tools',
     image: '/projects/yusurg-play.webp',
+    cover: '/projects/covers/yusurg.mp4',
     video: '/projects/yusurg.mp4',
     team: 'Team of 4, Kelompok 25',
     finalProject: 'Object-Oriented Programming',
@@ -253,6 +260,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'RTL view of the IPv4 packet processor in Quartus',
     image: '/projects/psd-packet-processor.webp',
+    cover: '/projects/covers/ipv4-packet-processor.mp4',
     gallery: [
       { src: '/projects/psd-packet-processor.webp', caption: 'Quartus RTL view: control unit, TTL, checksum, and firewall units with drop latches' },
     ],
@@ -278,6 +286,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'Packet Tracer topology of the three-site sports event network',
     image: '/projects/jarkom-event-network.webp',
+    cover: '/projects/covers/sports-event-network.mp4',
     gallery: [
       { src: '/projects/jarkom-event-network.webp', caption: 'Main Stage, Streaming Studio, and Bootcamp sites joined by a WAN triangle' },
     ],
@@ -305,6 +314,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'FTAnnounce showing the scholarships channel, with a list of channels on the left',
     image: '/projects/ftannounce-feed.webp',
+    cover: '/projects/covers/ftannounce.mp4',
     team: 'Team of 5, Kelompok 4',
     finalProject: 'Database Systems (NoSQL mini project)',
   },
@@ -328,6 +338,8 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'Cloudream luxury bedding storefront preview',
     image: '/projects/cloudream.webp',
+    cover: '/projects/covers/cloudream.mp4',
+    demo: '/projects/cloudream-demo.mp4',
   },
   {
     id: 10,
@@ -349,6 +361,7 @@ export const projects: Project[] = [
     featured: false,
     imageAlt: 'Cisco Packet Tracer topology of a site-to-site IPsec VPN',
     image: '/projects/cisco-networking-labs.webp',
+    cover: '/projects/covers/cisco-networking-labs.mp4',
     gallery: [
       { src: '/projects/cisco/vpn-ipsec.webp', caption: 'Site-to-site IPsec VPN between two branches across a WAN core' },
       { src: '/projects/cisco/ospf.webp', caption: 'Six-router multi-area OSPF ring with redundant serial links' },
@@ -377,6 +390,7 @@ export const projects: Project[] = [
     imageAlt: 'Idzhar Dwi Karya live website preview',
     demo: '/projects/izhadwikarya-demo.mp4',
     image: '/projects/izhadwikarya.webp',
+    cover: '/projects/covers/idzhar-dwi-karya.mp4',
   },
   {
     id: 5,
@@ -399,6 +413,7 @@ export const projects: Project[] = [
     imageAlt: 'Fore Nico live website preview',
     demo: '/projects/fore-demo.mp4',
     image: '/projects/fore.webp',
+    cover: '/projects/covers/fore-nico.mp4',
   },
   {
     id: 6,
@@ -421,5 +436,6 @@ export const projects: Project[] = [
     imageAlt: 'G2M Church live website preview',
     demo: '/projects/g2mchurch-demo.mp4',
     image: '/projects/g2mchurch.webp',
+    cover: '/projects/covers/g2m-church.mp4',
   },
 ];

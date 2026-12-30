@@ -97,7 +97,7 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
                     sizes={large ? LARGE : SMALL}
                     loading={choices > 0 && i === 0 ? "eager" : "lazy"}
                   />
-                  {p.highlight && p.demo && <TileVideo src={p.demo} />}
+                  <TileVideo src={p.cover} />
                 </Pulled>
                 <h3 className="tile-name">
                   <button type="button" onClick={() => open(p)}>
