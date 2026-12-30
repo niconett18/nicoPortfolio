@@ -166,6 +166,7 @@ function getProjectSummary(): string {
     `His most frequent stack across projects includes ${techs}. ` +
     `Standout client builds include ${topClients.slice(0, -1).join(", ")}, and ${topClients[topClients.length - 1]}, ` +
     `alongside systems work like **${projectLink(projects.find((p) => p.slug === "sigap")!)}**, **${projectLink(projects.find((p) => p.slug === "rimula-agents")!)}**, and **${projectLink(projects.find((p) => p.slug === "aegisflight")!)}**.\n\n` +
+    `With a team of four he also builds **${projectLink(projects.find((p) => p.slug === "mabaria")!)}**, a live site of party games played with phones as controllers.\n\n` +
     `Want details on any specific project?`
   );
 }

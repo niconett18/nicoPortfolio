@@ -5,6 +5,7 @@ import Image, { getImageProps } from "next/image";
 import { projects, type Project } from "../../lib/projects";
 import Pulled from "../motion/Pulled";
 import ProjectModal from "../projects/ProjectModal";
+import TileVideo from "../projects/TileVideo";
 import { useProjectDialog } from "../projects/useProjectDialog";
 import SectionHead from "../ui/SectionHead";
 
@@ -17,13 +18,19 @@ const CATEGORIES = (
   ["All", "Client", "Academic", "Hackathon", "Personal", "Community"] satisfies Category[]
 ).map((name) => ({ name, count: inCategory(name).length }));
 
+/** How many pictures at the start are large: the highlight, and one more if the rest would leave a gap. */
+const largeCount = (list: Project[]) => {
+  const lead = list[0]?.highlight ? 1 : 0;
+  return lead + ((list.length - lead) % 2);
+};
+
 const LARGE = "(min-width: 768px) 88vw, 100vw";
 const SMALL = "(min-width: 768px) 43vw, 100vw";
 
 /** Starts loading a category's large first picture, so choosing it doesn't open on an empty space. */
 function warm(category: Category) {
   const list = inCategory(category);
-  if (list.length % 2 === 0) return;
+  if (largeCount(list) === 0) return;
   const { props } = getImageProps({ src: list[0].image!, alt: "", fill: true, sizes: LARGE });
   const image = new window.Image();
   image.sizes = LARGE;
@@ -38,6 +45,7 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
   const [choices, setChoices] = useState(0);
 
   const shown = inCategory(category);
+  const large = largeCount(shown);
 
   const choose = (next: Category) => {
     if (next === category) return;
@@ -76,11 +84,11 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
 
         <div className="tiles">
           {shown.map((p, i) => {
-            const large = i === 0 && shown.length % 2 === 1;
+            const isLarge = i < large;
             return (
               <article
                 key={`${choices}-${p.id}`}
-                className={`tile${large ? " tile--large" : ""}`}
+                className={`tile${isLarge ? " tile--large" : ""}`}
                 data-pull-host
               >
                 <Pulled
@@ -93,9 +101,10 @@ export default function ProjectsSection({ standalone = false }: { standalone?: b
                     src={p.image!}
                     alt=""
                     fill
-                    sizes={large ? LARGE : SMALL}
+                    sizes={isLarge ? LARGE : SMALL}
                     loading={choices > 0 && i === 0 ? "eager" : "lazy"}
                   />
+                  {p.highlight && p.demo && <TileVideo src={p.demo} />}
                 </Pulled>
                 <h3 className="tile-name">
                   <button type="button" onClick={() => open(p)}>

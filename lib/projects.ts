@@ -16,6 +16,8 @@ export type Project = {
   stack: string[];
   highlights: string[];
   featured: boolean;
+  /** Leads the work section: always large, with its demo playing in the tile. Keep it first in the list. */
+  highlight?: boolean;
   imageAlt: string;
   /** Static screenshot of the fully loaded site, served from /public. */
   image?: string;
@@ -32,6 +34,32 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 17,
+    slug: 'mabaria',
+    name: 'Mabaria',
+    url: 'https://mabaria.com',
+    linkLabel: 'Play the games',
+    short: 'Browser party games with phones as controllers',
+    desc: 'Free party games for a room full of people, made for Indonesia. A TV or laptop opens the site and becomes the console, everyone scans a code, and their phones turn into the controllers. There are 90 games for up to 30 players, in Indonesian and English, with nothing to install and no account to make. Built by a team of four.',
+    role: 'Game Development & UI/UX',
+    type: 'Personal',
+    status: 'Deployed',
+    year: '2026',
+    stack: ['TypeScript', 'React', 'Vite', 'Rust', 'WebAssembly', 'Three.js', 'Cloudflare'],
+    highlights: [
+      'Built two games with their own phone controllers: Tembak Cepat, a quick-draw duel drawn in Rust and WebAssembly, and Warung Rush, a cooking race between two food stalls',
+      'Designed the menu as an outdoor cinema at night, along with the logo, the transitions, and the sounds',
+      'Drew the characters: every player is an animal in a sarong, and the sarong changes with each game',
+      'Redesigned 60 games around a cloth simulation written in Rust, ready for the next release',
+    ],
+    featured: false,
+    highlight: true,
+    imageAlt: 'Mabaria menu on the big screen: a game shown on a cinema cloth, four players in front of it, and a grid of games',
+    image: '/projects/mabaria.webp',
+    demo: '/projects/mabaria-demo.mp4',
+    team: 'Team of 4',
+  },
   {
     id: 8,
     slug: 'claripet',
@@ -53,31 +81,6 @@ export const projects: Project[] = [
     imageAlt: 'ClariPet live website preview',
     image: '/projects/claripet.webp',
     demo: '/projects/claripet-demo.mp4',
-  },
-  {
-    id: 17,
-    slug: 'mabaria',
-    name: 'Mabaria',
-    url: 'https://mabaria.com',
-    linkLabel: 'Play the games',
-    short: 'Browser party games with phones as controllers',
-    desc: 'Free party games for a room full of people, made for Indonesia. A TV or laptop opens the site and becomes the console, everyone scans a code, and their phones turn into the controllers. There are 90 games for up to 30 players, in Indonesian and English, with nothing to install and no account to make. Built by a team of four.',
-    role: 'Game Development & UI/UX',
-    type: 'Personal',
-    status: 'Deployed',
-    year: '2026',
-    stack: ['TypeScript', 'React', 'Vite', 'Rust', 'WebAssembly', 'Three.js', 'Cloudflare'],
-    highlights: [
-      'Built two games with their own phone controllers: Tembak Cepat, a quick-draw duel drawn in Rust and WebAssembly, and Warung Rush, a cooking race between two food stalls',
-      'Designed the menu as an outdoor cinema at night, along with the logo, the transitions, and the sounds',
-      'Redesigned 60 games for the big screen and the phone, and gave every player an animal whose sarong changes with each game',
-      'Wrote a cloth simulation in Rust, so whoever loses comes apart in a way that fits the game',
-    ],
-    featured: false,
-    imageAlt: 'Mabaria menu on the big screen: a game shown on a cinema cloth, four players in front of it, and a grid of games',
-    image: '/projects/mabaria.webp',
-    demo: '/projects/mabaria-demo.mp4',
-    team: 'Team of 4',
   },
   {
     id: 15,
