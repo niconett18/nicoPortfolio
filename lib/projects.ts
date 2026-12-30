@@ -25,6 +25,8 @@ export type Project = {
   video?: string;
   /** Recorded scroll-through of the live site, played in the project popup. */
   demo?: string;
+  /** Set when `demo` is a film of its own: what it shows, for screen readers. Shown whole at 16:9. */
+  filmTitle?: string;
   /** Screenshots shown in the modal when there is no live site or video to preview. */
   gallery?: { src: string; caption: string }[];
   /** Course name when this was a university final project (finpro); shows a Final Project badge. */
@@ -41,7 +43,7 @@ export const projects: Project[] = [
     url: 'https://mabaria.com',
     linkLabel: 'Play the games',
     short: 'Browser party games with phones as controllers',
-    desc: 'Free party games for a room full of people, made for Indonesia. A TV or laptop opens the site and becomes the console, everyone scans a code, and their phones turn into the controllers. There are 90 games for up to 30 players, in Indonesian and English, with nothing to install and no account to make. Built by a team of four.',
+    desc: 'Free party games for a room full of people, made for Indonesia. A TV or laptop opens the site and becomes the console, everyone scans a code, and their phones turn into the controllers. There are 91 games for up to 30 players, in Indonesian, with nothing to install and no account to make. Built by a team of four.',
     role: 'Game Development & UI/UX',
     type: 'Personal',
     status: 'Deployed',
@@ -51,13 +53,14 @@ export const projects: Project[] = [
       'Built two games with their own phone controllers: Tembak Cepat, a quick-draw duel drawn in Rust and WebAssembly, and Warung Rush, a cooking race between two food stalls',
       'Designed the menu as an outdoor cinema at night, along with the logo, the transitions, and the sounds',
       'Drew the characters: every player is an animal in a sarong, and the sarong changes with each game',
-      'Redesigned 60 games around a cloth simulation written in Rust, ready for the next release',
+      'Redesigned 60 games around a cloth simulation written in Rust',
     ],
     featured: false,
     imageAlt: 'Mabaria menu on the big screen: a game shown on a cinema cloth, four players in front of it, and a grid of games',
     image: '/projects/mabaria.webp',
     cover: '/projects/covers/mabaria.mp4',
     demo: '/projects/mabaria-demo.mp4',
+    filmTitle: 'Mabaria promo film with sound: animal characters turn their phones into controllers, play a few of the games, and hang up the covers of all 91',
     team: 'Team of 4',
   },
   {

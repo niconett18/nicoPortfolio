@@ -132,7 +132,8 @@ function ProjectMedia({ project }: { project: Project }) {
         className="pm-video"
         src={clip}
         poster={project.image}
-        title={project.imageAlt}
+        title={project.filmTitle ?? project.imageAlt}
+        style={project.filmTitle ? { aspectRatio: "16 / 9" } : undefined}
         autoPlay={!reduce}
         muted
         loop
